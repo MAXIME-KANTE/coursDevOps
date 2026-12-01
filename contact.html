@@ -1,11 +1,213 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>contact</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | MonProjet</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,.05);
+        }
+
+        .navbar-brand {
+            color: #2563eb;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .page-header {
+            background: #102a56;
+            color: white;
+            padding: 65px 0;
+        }
+
+        .page-header h1 {
+            font-weight: 800;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.05);
+        }
+
+        .form-control {
+            padding: 13px;
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+        }
+
+        .contact-info {
+            background: #102a56;
+            color: white;
+            padding: 35px;
+            border-radius: 16px;
+            height: 100%;
+        }
+
+        .contact-info p {
+            color: #cbd5e1;
+        }
+
+        footer {
+            background: #102a56;
+            color: white;
+            padding: 25px 0;
+        }
+    </style>
 </head>
+
 <body>
-  
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="accueil.html">MonProjet.</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto gap-lg-3">
+                <li class="nav-item">
+                    <a class="nav-link" href="accueil.html">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Découvrir</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="contact.html">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="container">
+        <h1>Contactez-nous</h1>
+        <p class="text-white-50 mt-3">
+            Une question, une suggestion ou un besoin particulier ?
+            Nous sommes à votre écoute.
+        </p>
+    </div>
+</header>
+
+<main class="container py-5">
+
+    <div class="row g-4">
+
+        <div class="col-lg-7">
+            <div class="contact-box">
+                <h3 class="fw-bold mb-2">Envoyez-nous un message</h3>
+                <p class="text-secondary mb-4">
+                    Remplissez le formulaire ci-dessous.
+                </p>
+
+                <form method="post" action="">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Nom complet
+                        </label>
+                        <input type="text" name="nom"
+                               class="form-control"
+                               placeholder="Votre nom" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Adresse e-mail
+                        </label>
+                        <input type="email" name="email"
+                               class="form-control"
+                               placeholder="exemple@email.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Sujet
+                        </label>
+                        <input type="text" name="sujet"
+                               class="form-control"
+                               placeholder="Objet de votre message" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Votre message
+                        </label>
+                        <textarea name="message" rows="5"
+                                  class="form-control"
+                                  placeholder="Écrivez votre message ici..."
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary px-4 py-3">
+                        Envoyer le message →
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="contact-info">
+                <h3 class="fw-bold mb-4">Nos coordonnées</h3>
+
+                <div class="mb-4">
+                    <h5>📍 Adresse</h5>
+                    <p>Votre adresse ici</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5>✉️ E-mail</h5>
+                    <p>contact@monprojet.com</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5>📞 Téléphone</h5>
+                    <p>+221 XX XXX XX XX</p>
+                </div>
+
+                <hr class="border-light">
+
+                <p>
+                    Notre équipe est disponible pour répondre
+                    à vos préoccupations et vous accompagner.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="text-center">
+    <div class="container">
+        <p class="mb-0">© 2026 MonProjet. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
